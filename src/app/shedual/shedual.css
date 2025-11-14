@@ -1,0 +1,232 @@
+.schedule-container {
+  background: #f7fcf9;
+  min-height: 100vh;
+  padding: 40px 80px;
+  font-family: "Inter", sans-serif;
+  color: #064e3b;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+.subtitle {
+  text-align: center;
+  color: #3d6956;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d1fae5;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: #10b981;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #047857;
+  margin-bottom: 16px;
+}
+
+.icon {
+  color: #10b981;
+}
+
+.date-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.date-btn {
+  flex: 1;
+  min-width: 100px;
+  background: #f0fdf4;
+  border: 1px solid #d1fae5;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #065f46;
+}
+
+.date-btn.active {
+  background: #047857;
+  color: white;
+}
+
+.doctor-card.selected-doctor {
+  border-color: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+.doctor-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.doctor-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #064e3b;
+}
+
+.speciality {
+  color: #059669;
+  margin-bottom: 4px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4b5563;
+}
+
+.price {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.time-slots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 500;
+  color: #065f46;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.slot-btn {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #065f46;
+}
+
+.slot-btn.active-slot {
+  background: #047857;
+  color: white;
+}
+
+.confirm-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.confirm-btn {
+  background: #047857;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirm-btn:hover {
+  background: #065f46;
+}
+
+.confirm-btn.confirmed {
+  background: #16a34a;
+}
+
+.loading {
+  text-align: center;
+  padding: 30px;
+  font-size: 1.1rem;
+  color: #047857;
+}
+
+.floating-btns {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-btn, .chat-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.video-btn {
+  background: #10b981;
+}
+
+.chat-btn {
+  background: #3b82f6;
+}
+
+.video-btn:hover {
+  background: #059669;
+}
+
+.chat-btn:hover {
+  background: #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .schedule-container {
+    padding: 20px;
+  }
+
+  .doctor-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .date-options {
+    justify-content: space-around;
+  }
+
+  .floating-btns {
+    bottom: 10px;
+    right: 10px;
+  }
+}

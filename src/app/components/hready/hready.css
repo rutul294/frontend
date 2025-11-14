@@ -1,0 +1,48 @@
+.ready-section {
+  background: linear-gradient(90deg, #009879, #006652);
+  color: white;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.ready-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.ready-section p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.6;
+}
+
+.get-started-btn {
+  background-color: #ffffff;
+  color: #007a63;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.get-started-btn:hover {
+  background-color: #e8f7f3;
+}
+@media (max-width: 768px) {
+  .ready-section {
+    padding: 3rem 1rem;
+  }
+
+  .ready-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .ready-section p {
+    font-size: 1rem;
+  }
+}
+

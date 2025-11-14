@@ -1,0 +1,2 @@
+- [x] Import ReadySection and WhyChooseSection in page.js
+- [x] Add ReadySection and WhyChooseSection components to the JSX after the hero section
