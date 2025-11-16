@@ -2,12 +2,14 @@
 import { useState } from "react";
 import { FiVideo, FiMessageCircle } from "react-icons/fi";
 import "./symptom.css";
+import { useRouter } from "next/navigation";
 
 export default function AISymptomChecker() {
+  const router = useRouter();
   const [messages, setMessages] = useState([
     {
       sender: "ai",
-      text: "Hello! I'm your AI health assistant. Please describe your symptoms, and I’ll help provide a preliminary assessment. Remember, this is not a substitute for professional medical advice.",
+      text: "Hello! I'm your AI health assistant. Please describe your symptoms, and I'll help provide a preliminary assessment. Remember, this is not a substitute for professional medical advice.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -72,7 +74,7 @@ export default function AISymptomChecker() {
 
       {/* Floating buttons */}
       <div className="floating-btns">
-        <button className="video-btn">
+        <button className="video-btn" onClick={() => router.push('/video')}>
           <FiVideo size={22} color="white" />
         </button>
         <button className="chat-btn">

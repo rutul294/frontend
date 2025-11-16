@@ -82,10 +82,15 @@
   padding: 0.8rem;
   font-size: 0.95rem;
   border-radius: 5px;
+  transition: background 0.2s ease;
+}
+
+.input-area input:focus {
+  background: #f5f5f5;
 }
 
 .input-area button {
-  background-color: #82c9a8;
+  background-color: #0b8a62;
   color: white;
   border: none;
   border-radius: 5px;
@@ -93,10 +98,11 @@
   padding: 0 1rem;
   cursor: pointer;
   font-size: 1rem;
+  transition: background 0.2s ease;
 }
 
 .input-area button:hover {
-  background-color: #6fb695;
+  background-color: #0a704f;
 }
 
 .disclaimer {
@@ -112,56 +118,69 @@
 }
 
 .consult-btn {
-  background-color: #007e55;
+  background-color: #0b8a62;
   color: white;
   border: none;
   border-radius: 6px;
   padding: 0.6rem 1.4rem;
   cursor: pointer;
   font-size: 0.9rem;
+  transition: background 0.2s ease;
 }
 
 .consult-btn:hover {
-  background-color: #005e3f;
+  background-color: #0a704f;
 }
 .floating-btns {
   position: fixed;
   bottom: 30px;
-  right: 30px;
+  right: 25px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
 }
 
 .video-btn,
 .chat-btn {
-  width: 50px;
-  height: 50px;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
 }
 
 .video-btn {
-  background-color: #00c853; /* green */
+  background-color: #0b8a62;
 }
 
 .chat-btn {
-  background-color: #00695c; /* teal */
+  background-color: #0b8a62;
 }
 
 .video-btn:hover,
 .chat-btn:hover {
-  transform: scale(1.1);
+  background: #0a704f;
+  transform: scale(1.05);
 }
 
 @media (max-width: 768px) {
   .chat-box {
     width: 90%;
+  }
+
+  .floating-btns {
+    bottom: 20px;
+    right: 15px;
+  }
+
+  .video-btn,
+  .chat-btn {
+    width: 50px;
+    height: 50px;
   }
 }

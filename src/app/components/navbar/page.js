@@ -60,7 +60,7 @@ export default function Navbar() {
         <li><Link href="/symptom">Symptom Checker</Link></li>
         {/* fixed route to match project folder name (shedual) */}
         <li><Link href="/shedual">Schedule</Link></li>
-        <li><Link href="/doctors">Doctors</Link></li>
+        <li><Link href="/Doctors">Doctors</Link></li>
         <li><Link href="/reports">Reports</Link></li>
       </ul>
 

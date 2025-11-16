@@ -1,0 +1,225 @@
+.call-page {
+    background: #0c1220;
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* MAIN DOCTOR VIDEO BOX */
+  .main-video {
+    width: 100%;
+    height: calc(100vh - 280px);
+    min-height: 500px;
+    background: #1c2333;
+    border-radius: 16px;
+    border: 1px solid #2e3242;
+    margin-bottom: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  
+  /* Big Video Element */
+  .video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+  }
+  
+  .doctor-initials {
+    font-size: 80px;
+    color: white;
+    opacity: 0.9;
+    font-weight: bold;
+    letter-spacing: 4px;
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  .doctor-initials-small {
+    font-size: 30px;
+    color: white;
+    opacity: 0.9;
+    font-weight: bold;
+    letter-spacing: 2px;
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  /* Video Label */
+  .video-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.7);
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  
+  .video-label strong {
+    font-weight: bold;
+    font-size: 14px;
+  }
+  
+  .video-label span {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+  
+  /* USER VIDEO PREVIEW */
+  .user-preview {
+    width: 200px;
+    height: 130px;
+    position: absolute;
+    right: 40px;
+    top: 40px;
+    background: #1c2333;
+    border: 1px solid #2e3242;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .user-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  
+  /* Preview Video Element */
+  .preview-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+  }
+  
+  .user-circle {
+    width: 60px;
+    height: 60px;
+    background: #0b8a62;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .user-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+    color: white;
+    z-index: 3;
+    pointer-events: none;
+  }
+  
+  /* BOTTOM BAR */
+  .bottom-bar {
+    width: 90%;
+    max-width: 100%;
+    margin: 20px auto 0;
+    background: #1c2333;
+    border: 1px solid #2e3242;
+    padding: 20px 30px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .duration-box, .quality-box {
+    text-align: left;
+  }
+  
+  .duration-box p, .quality-box p {
+    font-size: 13px;
+    color: #999;
+    margin: 0;
+    margin-bottom: 4px;
+  }
+  
+  .duration-box strong, .quality-box strong {
+    font-size: 16px;
+    color: white;
+    display: block;
+  }
+  
+  .quality {
+    color: #18d38d;
+  }
+  
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 18px;
+  }
+  
+  .ctrl-btn {
+    background: #2b3140;
+    border: none;
+    padding: 14px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .ctrl-btn:hover {
+    background: #3a4152;
+  }
+  
+  .end-btn {
+    background: #ff4b4b;
+    padding: 14px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .end-btn:hover {
+    background: #ff2f2f;
+  }
+  
+  .secure-text {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+    color: #a5b4c8;
+  }
+  

@@ -3,8 +3,10 @@ import React, { useEffect, useState } from "react";
 import './shedual.css';
 import { FiVideo, FiMessageCircle } from "react-icons/fi";
 import { CalendarDays, Clock, Star, CheckCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function ScheduleAppointment() {
+  const router = useRouter();
   const [selectedDate, setSelectedDate] = useState("Today");
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -188,7 +190,7 @@ export default function ScheduleAppointment() {
 
     
       <div className="floating-btns">
-              <button className="video-btn">
+              <button className="video-btn" onClick={() => router.push('/video')}>
                 <FiVideo size={22} color="white" />
               </button>
               <button className="chat-btn">
