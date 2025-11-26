@@ -3,8 +3,11 @@ import "./globals.css";
 import "./home.css";
 import ReadySection from "./components/hready/page.js";
 import WhyChooseSection from "./components/whychooseag/page.js";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+
   return (
     <main className="homepage">
       {/* Hero Section */}
@@ -20,8 +23,18 @@ export default function Home() {
           </p>
 
           <div className="hero-buttons">
-            <button className="btn primary">Start Symptom Check →</button>
-            <button className="btn secondary">Login / Register</button>
+            <button
+              className="btn primary"
+              onClick={() => router.push("/symptom")}
+            >
+              Start Symptom Check →
+            </button>
+            <button
+              className="btn secondary"
+              onClick={() => router.push("/login")}
+            >
+              Login / Register
+            </button>
           </div>
 
           <div className="stats">
