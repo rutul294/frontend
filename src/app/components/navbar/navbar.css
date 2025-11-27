@@ -1,11 +1,11 @@
-/* Navbar component styles: responsive, accessible, and modern */
+/* Navbar component styles: responsive, accessible, and modern (soft green theme) */
 :root{
   --nav-bg: #ffffff;
-  --nav-border: rgba(0,122,99,0.1);
-  --brand-color: #007a63;
-  --brand-color-strong: #06997c;
+  --nav-border: rgba(11, 138, 98, 0.08);
+  --brand-color: #10a37f;            /* main soft green */
+  --brand-color-strong: #0b8a62;     /* darker green for hover/active */
   --text-color: #083d2e;
-  --muted: #007a63;
+  --muted: #5f8176;
   --btn-radius: 8px;
 }
 
@@ -19,7 +19,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 1px 4px rgba(0,122,99,0.08);
+  box-shadow: 0 1px 4px rgba(11, 138, 98, 0.08);
 }
 
 .navbar .brand,
@@ -79,7 +79,7 @@
 }
 
 .nav-links a:focus-visible{
-  box-shadow: 0 0 0 3px rgba(0,122,99,0.2);
+  box-shadow: 0 0 0 3px rgba(11, 138, 98, 0.3);
 }
 
 .nav-links a.active{
@@ -106,7 +106,7 @@
 }
 
 .btn--primary:hover{ 
-  background: linear-gradient(90deg, #007a63, #005f4d);
+  background: linear-gradient(90deg, #0b8a62, #077556);
 }
 
 .btn--ghost{
@@ -115,28 +115,38 @@
 }
 
 .btn:focus-visible{
-  box-shadow: 0 0 0 3px rgba(0,122,99,0.2);
+  box-shadow: 0 0 0 3px rgba(11, 138, 98, 0.3);
 }
 
-/* Reuse previous login-register class for backward compatibility */
-.login-register-btn{
+/* Login / Logout buttons in the navbar */
+.login-btn,
+.logout-btn{
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
   border-radius: var(--btn-radius);
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
   border: 0;
   text-decoration: none;
-  background: linear-gradient(90deg, #009879, #007a63);
-  color: #fff;
-  transition: background 0.3s ease;
+  transition: background 180ms ease, box-shadow 150ms ease, transform 120ms ease;
 }
 
-.login-register-btn:hover{ 
-  background: linear-gradient(90deg, #007a63, #005f4d);
+.login-btn,
+.logout-btn{
+  background: linear-gradient(135deg, #009879, #007a63);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 122, 99, 0.25);
+}
+
+.login-btn:hover,
+.logout-btn:hover{
+  background: linear-gradient(135deg, #007a63, #005f4d);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 122, 99, 0.3);
 }
 
 /* Right-side actions container (login button, profile icon) */
@@ -157,7 +167,7 @@
   height: 36px;
   border-radius: 999px;
   background: #fff;
-  border: 1px solid rgba(15,23,42,0.06);
+  border: 1px solid rgba(148, 200, 184, 0.6);
   color: var(--brand-color-strong);
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(2,6,23,0.04);
@@ -200,7 +210,7 @@
 
 .menu-toggle:focus-visible,
 .hamburger:focus-visible{ 
-  box-shadow: 0 0 0 3px rgba(0,122,99,0.2); 
+  box-shadow: 0 0 0 3px rgba(11, 138, 98, 0.3); 
   outline: none;
 }
 
@@ -250,6 +260,14 @@
 .dropdown-item:hover{
   background: #dcf7f1;
   color: var(--brand-color-strong);
+}
+
+/* Special style for logout item inside dropdown */
+.dropdown-logout{
+  text-align: left;
+  background: transparent;
+  border: none;
+  width: 100%;
 }
 
 /* Responsive adjustments */

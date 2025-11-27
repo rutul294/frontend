@@ -6,6 +6,20 @@ import { useRouter } from "next/navigation";
 export default function ReadySection() {
   const router = useRouter();
 
+  // When user clicks "Get Started"
+  // - If logged in -> go straight to symptom checker
+  // - If not logged in -> send them to register/login first
+  const handleGetStarted = () => {
+    if (typeof window !== "undefined") {
+      const isLoggedIn = window.localStorage.getItem("isLoggedIn") === "true";
+      if (isLoggedIn) {
+        router.push("/symptom");
+        return;
+      }
+    }
+    router.push("/register");
+  };
+
   return (
     <section className="ready-section">
       <h2>Ready to Take Control of Your Health?</h2>
@@ -15,7 +29,7 @@ export default function ReadySection() {
       </p>
       <button
         className="get-started-btn"
-        onClick={() => router.push("/register")}
+        onClick={handleGetStarted}
       >
         Get Started
       </button>

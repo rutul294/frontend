@@ -79,7 +79,44 @@
     color: #666;
     font-size: 12px;
   }
-  
+
+  /* SELECTED / UPLOADED FILE BOX */
+  .uploaded-file-box {
+    margin-top: 12px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f5fffa;
+    border: 1px solid #c9decf;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .uploaded-file-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0b8a62;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+  }
+
+  .uploaded-file-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    word-break: break-all;
+  }
+
+  .uploaded-file-size {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+  }
+
   .form-group {
     margin-bottom: 20px;
     text-align: left;

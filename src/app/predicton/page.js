@@ -2,9 +2,10 @@
 import "./predicton.css";
 
 import React, { useState, useEffect } from "react";
-
+import { useRouter } from "next/navigation";
 
 function HealthForm() {
+    const router = useRouter();
     const [formData, setFormData] = useState({
         fullName: "",
         age: "",
@@ -19,6 +20,16 @@ function HealthForm() {
         exercise: "",
     });
 
+    // Guard: if user is not logged in, send them to login first
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const isLoggedIn = window.localStorage.getItem("isLoggedIn") === "true";
+        if (!isLoggedIn) {
+            // remember that user wanted to visit prediction page
+            window.localStorage.setItem("redirectAfterLogin", "/predicton");
+            router.push("/login");
+        }
+    }, [router]);
 
     useEffect(() => {
         const { height, weight } = formData;

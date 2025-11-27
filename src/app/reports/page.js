@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./reports.css";
 import { Upload, Video, MessageSquare, FileText } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -10,6 +10,17 @@ export default function UploadReports() {
   const [file, setFile] = useState(null);
   const [reportType, setReportType] = useState("");
   const [notes, setNotes] = useState("");
+
+  // Guard: if user is not logged in, redirect them to login first
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isLoggedIn = window.localStorage.getItem("isLoggedIn") === "true";
+    if (!isLoggedIn) {
+  
+      window.localStorage.setItem("redirectAfterLogin", "/reports");
+      router.push("/login");
+    }
+  }, [router]);
 
   const handleUpload = () => {
     alert("Report uploaded successfully! (Dummy Function)");
@@ -46,6 +57,19 @@ export default function UploadReports() {
             onChange={(e) => setFile(e.target.files[0])}
           />
         </label>
+
+        {/* SHOW SELECTED / UPLOADED FILE */}
+        {file && (
+          <div className="uploaded-file-box">
+            <p className="uploaded-file-title">File selected</p>
+            <p className="uploaded-file-name">{file.name}</p>
+            {file.size && (
+              <p className="uploaded-file-size">
+                {(file.size / (1024 * 1024)).toFixed(2)} MB
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Report Type */}
         <div className="form-group">

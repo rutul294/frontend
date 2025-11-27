@@ -1,11 +1,21 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FiVideo, FiMessageCircle } from "react-icons/fi";
 import "./symptom.css";
 import { useRouter } from "next/navigation";
 
 export default function AISymptomChecker() {
   const router = useRouter();
+
+  // Simple route guard: if user is not logged in, redirect to /login
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isLoggedIn = window.localStorage.getItem("isLoggedIn") === "true";
+    if (!isLoggedIn) {
+      router.push("/login");
+    }
+  }, [router]);
+
   const [messages, setMessages] = useState([
     {
       sender: "ai",
@@ -74,7 +84,7 @@ export default function AISymptomChecker() {
 
       {/* Floating buttons */}
       <div className="floating-btns">
-        <button className="video-btn" onClick={() => router.push('/video')}>
+        <button className="video-btn" onClick={() => router.push("/video")}>
           <FiVideo size={22} color="white" />
         </button>
         <button className="chat-btn">

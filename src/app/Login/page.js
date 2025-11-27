@@ -1,62 +1,123 @@
 "use client";
-import React from "react";
-import { Mail, Lock } from "lucide-react";
+
+import "./login.css";
 import Link from "next/link";
-import styles from "./login.module.css";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
-  return (
-    <div className={styles.wrapper}>
-      {/* LEFT SECTION */}
-      <div className={styles.leftBox}>
-        <div className={styles.leftContent}>
-          <div className={styles.logoCircle}>
-            <span className={styles.stetho}>🩺</span>
-          </div>
-          <h1>Welcome to Aarogyadoot</h1>
-          <p>Your Digital Health Companion for Rural India</p>
-        </div>
-      </div>
+  const router = useRouter();
 
-      {/* RIGHT SECTION */}
-      <div className={styles.rightBox}>
-        <div className={styles.formCard}>
-          <h2>Welcome Back</h2>
-          <p className={styles.subTitle}>
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    // Simple demo login: store logged-in state in localStorage
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("isLoggedIn", "true");
+      // If we have a stored redirect page, go back there after login
+      const redirectPath = window.localStorage.getItem("redirectAfterLogin");
+      if (redirectPath) {
+        window.localStorage.removeItem("redirectAfterLogin");
+        router.push(redirectPath);
+        return;
+      }
+    }
+    // Default: Redirect to symptom checker (or dashboard) after login
+    router.push("/symptom");
+  };
+
+  return (
+    <main className="login-page">
+      {/* Left welcome panel */}
+      <section className="login-left">
+        <div className="login-left-content">
+          <div className="logo-circle">
+            <span className="stethoscope-icon">🩺</span>
+          </div>
+          <h1 className="welcome-title">Welcome to Aarogyadoot</h1>
+          <p className="welcome-subtitle">
+            Your Digital Health Companion for Rural India
+          </p>
+        </div>
+      </section>
+
+      {/* Right form panel */}
+      <section className="login-right">
+        <div className="login-card">
+          <h2 className="card-title">Welcome Back</h2>
+          <p className="card-subtitle">
             Sign in to access your health dashboard
           </p>
 
-          {/* EMAIL */}
-          <div className={styles.inputGroup}>
-            <Mail className={styles.icon} size={18} />
-            <input type="text" placeholder="Enter your email or phone" />
-          </div>
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="email" className="form-label">
+                Email or Phone
+              </label>
+              <div className="input-wrapper">
+                <span className="input-icon">✉️</span>
+                <input
+                  id="email"
+                  name="email"
+                  type="text"
+                  placeholder="Enter your email or phone"
+                  className="form-input"
+                  required
+                />
+              </div>
+            </div>
 
-          {/* PASSWORD */}
-          <div className={styles.inputGroup}>
-            <Lock className={styles.icon} size={18} />
-            <input type="password" placeholder="Enter your password" />
-          </div>
+            <div className="form-group">
+              <label htmlFor="password" className="form-label">
+                Password
+              </label>
+              <div className="input-wrapper">
+                <span className="input-icon">🔒</span>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  className="form-input"
+                  required
+                />
+              </div>
+            </div>
 
-          {/* REMEMBER + FORGOT */}
-          <div className={styles.optionsRow}>
-            <label>
-              <input type="checkbox" /> Remember me
-            </label>
-            <a href="#">Forgot password?</a>
-          </div>
+            <div className="form-meta">
+              <label className="remember-me">
+                <input type="checkbox" />
+                <span>Remember me</span>
+              </label>
+              <button type="button" className="link-button">
+                Forgot password?
+              </button>
+            </div>
 
-          <button className={styles.loginBtn}>Login</button>
+            <button type="submit" className="primary-btn">
+              Sign in
+            </button>
+          </form>
 
-          <p className={styles.registerText}>
-            Don't have an account? <Link href="/register">Register</Link>
+          <p className="register-text">
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="register-link">
+              Register
+            </Link>
           </p>
 
-          <p className={styles.terms}>
-            By continuing, you agree to our Terms of Service and Privacy Policy
+          <p className="terms-text">
+            By continuing, you agree to our{" "}
+            <Link href="#" className="terms-link">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="#" className="terms-link">
+              Privacy Policy
+            </Link>
+            .
           </p>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
+

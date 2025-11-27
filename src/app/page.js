@@ -8,6 +8,20 @@ import { useRouter } from "next/navigation";
 export default function Home() {
   const router = useRouter();
 
+  // When user clicks "Start Symptom Check"
+  // - If logged in -> go directly to /symptom
+  // - If not logged in -> send to /login first
+  const handleStartSymptom = () => {
+    if (typeof window !== "undefined") {
+      const isLoggedIn = window.localStorage.getItem("isLoggedIn") === "true";
+      if (isLoggedIn) {
+        router.push("/symptom");
+        return;
+      }
+    }
+    router.push("/login");
+  };
+
   return (
     <main className="homepage">
       {/* Hero Section */}
@@ -23,10 +37,7 @@ export default function Home() {
           </p>
 
           <div className="hero-buttons">
-            <button
-              className="btn primary"
-              onClick={() => router.push("/symptom")}
-            >
+            <button className="btn primary" onClick={handleStartSymptom}>
               Start Symptom Check →
             </button>
             <button
@@ -63,4 +74,3 @@ export default function Home() {
     </main>
   );
 }
-
